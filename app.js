@@ -825,10 +825,13 @@ Augustan Principate: After Caesar's assassination and the defeat of Mark Antony 
 
     // 2. Optional browser-only BYOK fallback
     if (!text && state.geminiKey) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const res = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': state.geminiKey
+        },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.4 }
@@ -873,10 +876,13 @@ Augustan Principate: After Caesar's assassination and the defeat of Mark Antony 
       throw new Error('Add a Gemini key in Settings or deploy with /api/ai to OCR handwritten notes.');
     }
     const ocrPrompt = 'Transcribe these study notes into clean Markdown. Use #/## headings, "Term: definition." lines, Markdown tables for truth tables/K-maps, and $...$ LaTeX for equations.';
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': state.geminiKey
+      },
       body: JSON.stringify({
         contents: [{ parts: [{ text: ocrPrompt }, { inlineData: { mimeType, data: base64Data } }] }],
         generationConfig: { temperature: 0.1 }
