@@ -213,7 +213,7 @@ export default async (req, context) => {
       const errText = await upstream.text().catch(() => '');
       const status = upstream.status === 429 ? 429 : 502;
       return json(
-        { error: `Upstream Gemini error (${upstream.status})`, detail: errText.slice(0, 300) },
+        { error: `Upstream Gemini error (${upstream.status})`, detail: errText.slice(0, 1500) },
         status
       );
     }
