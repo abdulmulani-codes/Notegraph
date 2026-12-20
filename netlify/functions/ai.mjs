@@ -8,6 +8,9 @@ const MAX_IMAGE_BASE64_CHARS = 6_000_000; // ~4.5 MB decoded image
 const UPSTREAM_TIMEOUT_MS = 25000;
 const MEM_CACHE_LIMIT = 60;
 const ALLOWED_MODELS = new Set([
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-3.5-pro',
   'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
   'gemini-2.5-pro'
@@ -111,8 +114,8 @@ function extractResponseText(data) {
 export default async (req, context) => {
   const rawKey = Netlify.env.get('GEMINI_API_KEY') || '';
   const apiKey = rawKey.trim().replace(/^['"]+|['"]+$/g, '');
-  const envModelRaw = (Netlify.env.get('GEMINI_MODEL') || 'gemini-2.5-flash').trim();
-  const defaultModel = ALLOWED_MODELS.has(envModelRaw) ? envModelRaw : 'gemini-2.5-flash';
+  const envModelRaw = (Netlify.env.get('GEMINI_MODEL') || 'gemini-3.5-flash-lite').trim();
+  const defaultModel = ALLOWED_MODELS.has(envModelRaw) ? envModelRaw : 'gemini-3.5-flash-lite';
 
   // Free health check for client auto-detection ($0 Gemini cost)
   if (req.method === 'GET') {

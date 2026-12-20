@@ -1,5 +1,5 @@
 // NoteGraph Service Worker — offline-first static shell, network-only for /api/*.
-const CACHE_NAME = 'notegraph-shell-v7';
+const CACHE_NAME = 'notegraph-shell-v8';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

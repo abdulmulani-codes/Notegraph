@@ -126,7 +126,7 @@ Augustan Principate: After Caesar's assassination and the defeat of Mark Antony 
           mastery: parsed.mastery && typeof parsed.mastery === 'object' ? parsed.mastery : {},
           streak: Number.isFinite(parsed.streak) ? parsed.streak : 0,
           geminiKey: typeof parsed.geminiKey === 'string' ? parsed.geminiKey : '',
-          geminiModel: typeof parsed.geminiModel === 'string' && parsed.geminiModel ? parsed.geminiModel : 'gemini-2.5-flash'
+          geminiModel: typeof parsed.geminiModel === 'string' && parsed.geminiModel ? parsed.geminiModel : 'gemini-3.5-flash-lite'
         };
       }
     } catch (_) { /* ignore corrupt storage */ }
@@ -135,7 +135,7 @@ Augustan Principate: After Caesar's assassination and the defeat of Mark Antony 
       mastery: {},
       streak: 0,
       geminiKey: '',
-      geminiModel: 'gemini-2.5-flash'
+      geminiModel: 'gemini-3.5-flash-lite'
     };
   }
 
@@ -790,7 +790,7 @@ Augustan Principate: After Caesar's assassination and the defeat of Mark Antony 
   }
 
   async function callGemini(prompt) {
-    const model = state.geminiModel || 'gemini-2.5-flash';
+    const model = state.geminiModel || 'gemini-3.5-flash-lite';
     const cacheKey = hashKey(`${model}::${prompt}`);
     const cached = readAiCache()[cacheKey];
     if (cached) return cached;
@@ -847,7 +847,7 @@ Augustan Principate: After Caesar's assassination and the defeat of Mark Antony 
   }
 
   async function callGeminiOcr(mimeType, base64Data) {
-    const model = state.geminiModel || 'gemini-2.5-flash';
+    const model = state.geminiModel || 'gemini-3.5-flash-lite';
     if (location.protocol.startsWith('http') && proxyState !== 'unavailable') {
       try {
         const res = await fetch('/api/ai', {
@@ -2551,7 +2551,7 @@ ${refText}`;
     // Settings modal
     $('btn-settings').addEventListener('click', () => {
       $('gemini-key-input').value = state.geminiKey || '';
-      $('gemini-model-input').value = state.geminiModel || 'gemini-2.5-flash';
+      $('gemini-model-input').value = state.geminiModel || 'gemini-3.5-flash-lite';
       $('settings-feedback').textContent = proxyState === 'live'
         ? 'Connected to secure /api/ai server proxy.'
         : (state.geminiKey ? 'Using personal browser-only Gemini key.' : 'Running in zero-setup Local Engine mode.');
@@ -2559,7 +2559,7 @@ ${refText}`;
     });
     $('btn-save-settings').addEventListener('click', () => {
       state.geminiKey = $('gemini-key-input').value.trim();
-      state.geminiModel = $('gemini-model-input').value.trim() || 'gemini-2.5-flash';
+      state.geminiModel = $('gemini-model-input').value.trim() || 'gemini-3.5-flash-lite';
       saveState();
       renderAiBadge();
       $('modal-settings').classList.add('hidden');
