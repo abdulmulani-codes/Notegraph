@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /supabase/
+Disallow: /.netlify/
+
+# Replace example.com with your live Netlify / custom domain after publishing
+Sitemap: https://notegraph.netlify.app/sitemap.xml

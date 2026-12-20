@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Complete directory of 37 Indian & global exam patterns — SPPU, Mumbai University, VTU, Anna University, AKTU, GTU, JNTUH, DU, CBSE, ICSE, ISC, Maharashtra SSC/HSC, CA, CS, CMA, UPSC, MPSC, JEE, NEET, GATE, MHT-CET, CLAT, CAT, SSC CGL, IBPS/SBI PO, RRB NTPC, UGC NET, CUET, NDA/CDS, and Digital SAT." />
+  <meta name="keywords" content="SPPU exam pattern, Mumbai University NEP 60 40, ICAI CA new scheme pattern, GATE MSQ NAT pattern, CAT TITA marking, ICSE ISC pattern, CBSE 50 20 30, UPSC prelims mains, MPSC Rajyaseva, VTU Anna University AKTU GTU JNTUH" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f3ec" />
+  <link rel="canonical" href="https://notegraph.netlify.app/exams.html" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <meta property="og:title" content="All-India Exam Pattern Directory (37 Blueprints) — NoteGraph" />
+  <meta property="og:description" content="Search marks, negative marking, duration, passing criteria, and launch a mock paper straight from your own notes." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <title>37 Exam Patterns Directory — NoteGraph</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="exams.js"></script>
+</head>
+<body style="overflow:auto;height:auto;">
+  <header class="topbar">
+    <a href="index.html" class="brand" style="text-decoration:none;color:inherit;">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="6" r="3" />
+          <circle cx="18" cy="18" r="3" />
+          <line x1="8.7" y1="10.7" x2="15.3" y2="7.3" />
+          <line x1="8.7" y1="13.3" x2="15.3" y2="16.7" />
+          <line x1="18" y1="9" x2="18" y2="15" />
+        </svg>
+      </div>
+      <div>
+        <strong>NoteGraph</strong>
+        <span class="subtitle">Exam Pattern Directory</span>
+      </div>
+    </a>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="theme-switcher" role="group" aria-label="Study theme">
+        <button class="theme-btn active" type="button" data-theme-pick="paper">Paper</button>
+        <button class="theme-btn" type="button" data-theme-pick="sage">Sage</button>
+        <button class="theme-btn" type="button" data-theme-pick="night">Night</button>
+      </div>
+      <a href="index.html" class="btn btn-primary btn-sm" style="text-decoration:none;">Open Study Studio →</a>
+    </div>
+  </header>
+
+  <main class="dir-page">
+    <section class="dir-hero">
+      <div>
+        <h1>All-India &amp; Global Exam Pattern Directory</h1>
+        <p>Verified marking schemes, durations, negative marking rules, and question structures for <strong id="dir-total">37</strong> universities, school boards, CA/CS/CMA, civil services, entrance, and government exams. Click any exam to open NoteGraph preloaded with that exact blueprint.</p>
+      </div>
+      <a href="index.html#mode=exam" class="btn btn-primary btn-sm" style="text-decoration:none;">Generate Paper Now</a>
+    </section>
+
+    <div class="dir-controls">
+      <input id="dir-search" type="search" placeholder="Search by exam, board, state, or rule (e.g., SPPU, CA, Mumbai, MSQ, −0.25)…" aria-label="Search exam directory" />
+      <div id="dir-cats" class="dir-cats"></div>
+    </div>
+
+    <div id="dir-grid" class="dir-grid"></div>
+    <p id="dir-empty" class="muted hidden" style="text-align:center;padding:32px;">No matching exam patterns found. Try a broader search.</p>
+  </main>
+
+  <script>
+    (() => {
+      const exams = window.NOTEGRAPH_EXAMS || [];
+      document.getElementById('dir-total').textContent = String(exams.length);
+      const cats = ['All', ...Array.from(new Set(exams.map(e => e.category)))];
+      let activeCat = 'All';
+      let query = '';
+
+      const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+      // Inject SEO ItemList JSON-LD dynamically from single source of truth
+      const ld = document.createElement('script');
+      ld.type = 'application/ld+json';
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'NoteGraph Exam Pattern Blueprints',
+        numberOfItems: exams.length,
+        itemListElement: exams.map((e, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: e.name,
+          description: e.scoringNote,
+          url: `https://notegraph.netlify.app/index.html#exam=${e.id}`
+        }))
+      });
+      document.head.appendChild(ld);
+
+      function renderCats() {
+        document.getElementById('dir-cats').innerHTML = cats.map(c =>
+          `<button type="button" class="chip ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+        ).join('');
+        document.querySelectorAll('[data-cat]').forEach(btn => {
+          btn.addEventListener('click', () => { activeCat = btn.dataset.cat; renderCats(); renderGrid(); });
+        });
+      }
+
+      function renderGrid() {
+        const q = query.trim().toLowerCase();
+        const filtered = exams.filter(e => {
+          if (activeCat !== 'All' && e.category !== activeCat) return false;
+          if (!q) return true;
+          return `${e.name} ${e.category} ${e.region} ${e.scoringNote} ${e.description} ${e.totalMarks}`.toLowerCase().includes(q);
+        });
+        const grid = document.getElementById('dir-grid');
+        const empty = document.getElementById('dir-empty');
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(e => `
+          <article class="dir-card">
+            <div class="card-tags">
+              <span class="confidence-tag concept">${esc(e.category)}</span>
+              <span class="status-tag ${e.negative ? 'weak' : 'strong'}">${e.negative ? `Neg: −${e.negPenalty}` : 'No Neg.'}</span>
+            </div>
+            <h2>${esc(e.name)}</h2>
+            <p class="tiny muted" style="margin:0;">${esc(e.description)}</p>
+            <div class="dir-meta-grid">
+              <div><span>Region</span><strong>${esc(e.region)}</strong></div>
+              <div><span>Duration</span><strong>${esc(e.duration)}</strong></div>
+              <div><span>Total Marks</span><strong>${esc(e.totalMarks)}</strong></div>
+              <div><span>Passing</span><strong>${esc(e.passing)}</strong></div>
+            </div>
+            <p class="tiny" style="margin:0;color:var(--text-soft);"><strong>Scoring:</strong> ${esc(e.scoringNote)}</p>
+            <div class="dir-card-foot">
+              <span class="tiny muted">${esc(e.mode)}</span>
+              <a href="index.html#exam=${esc(e.id)}" class="btn btn-primary btn-xs" style="text-decoration:none;">Generate Paper →</a>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Shared theme switcher (persisted with studio)
+      function applyTheme(t) {
+        const next = ['paper', 'sage', 'night'].includes(t) ? t : 'paper';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('notegraph_theme_v1', next); } catch {}
+        document.querySelectorAll('[data-theme-pick]').forEach(b => b.classList.toggle('active', b.dataset.themePick === next));
+      }
+      document.querySelectorAll('[data-theme-pick]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themePick)));
+      try { applyTheme(localStorage.getItem('notegraph_theme_v1') || 'paper'); } catch { applyTheme('paper'); }
+
+      document.getElementById('dir-search').addEventListener('input', (e) => { query = e.target.value; renderGrid(); });
+      renderCats();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

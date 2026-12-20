@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Turn study notes, PDFs, and handwritten pages into a live concept graph, adaptive blind-spot quizzes, Devil's Advocate teach-back challenges, grounded Q&amp;A, and SPPU/UPSC/CBSE/JEE/NEET mock exam papers." />
+  <meta name="keywords" content="study studio, concept graph, active recall, adaptive quiz, SPPU exam paper, UPSC prelims mock, CBSE 50-20-30, JEE NEET quiz, NotebookLM alternative, grounded AI Q&amp;A" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f6f3ec" />
+  <link rel="canonical" href="https://notegraph.netlify.app/" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta property="og:site_name" content="NoteGraph" />
+  <meta property="og:title" content="NoteGraph — Active Mastery Study Studio" />
+  <meta property="og:description" content="Interactive concept graphs, blind-spot quizzes, PDF/handwriting OCR, and exam-pattern mock papers directly from your notes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://notegraph.netlify.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="NoteGraph — Active Mastery Study Studio" />
+  <meta name="twitter:description" content="Turn notes and PDFs into live concept graphs, blind-spot quizzes, and SPPU/UPSC/CBSE/JEE/NEET mock papers." />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2'%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='6' r='3'/%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3Cline x1='8.7' y1='10.7' x2='15.3' y2='7.3'/%3E%3Cline x1='8.7' y1='13.3' x2='15.3' y2='16.7'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NoteGraph",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "description": "Turn study notes, PDFs, and handwritten pages into an interactive concept graph, adaptive blind-spot quizzes, Devil's Advocate teach-back challenges, grounded Q&A, and SPPU/UPSC/CBSE/JEE/NEET mock exam papers.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+  <title>NoteGraph — Active Mastery Study Studio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="6" r="3" />
+            <circle cx="18" cy="18" r="3" />
+            <line x1="8.7" y1="10.7" x2="15.3" y2="7.3" />
+            <line x1="8.7" y1="13.3" x2="15.3" y2="16.7" />
+            <line x1="18" y1="9" x2="18" y2="15" />
+          </svg>
+        </div>
+        <div>
+          <h1>NoteGraph</h1>
+          <span class="subtitle">Active mastery &amp; adaptive recall</span>
+        </div>
+      </div>
+
+      <div class="topbar-stats">
+        <div class="stat-pill" title="Overall concept mastery">
+          <span class="dot dot-teal"></span>
+          <span id="stat-mastery">0%</span> mastery
+        </div>
+        <div class="stat-pill" title="Concepts needing attention">
+          <span class="dot dot-rose"></span>
+          <span id="stat-blindspots">0</span> blind spots
+        </div>
+        <div class="stat-pill" title="Current quiz streak">
+          <span class="dot dot-amber"></span>
+          <span id="stat-streak">0</span> streak
+        </div>
+        <div class="theme-switcher" role="group" aria-label="Study theme">
+          <button class="theme-btn active" type="button" data-theme-pick="paper" title="Warm paper notebook">Paper</button>
+          <button class="theme-btn" type="button" data-theme-pick="sage" title="Calm green focus">Sage</button>
+          <button class="theme-btn" type="button" data-theme-pick="night" title="Late-night dark desk">Night</button>
+        </div>
+        <a href="exams.html" class="btn btn-ghost btn-sm" style="text-decoration:none;" title="Browse all 37 exam patterns">
+          37 Exams
+        </a>
+        <button id="btn-settings" class="btn btn-ghost btn-sm" type="button" title="Optional Gemini API key">
+          <span id="ai-mode-badge" class="ai-badge offline">Local Engine</span>
+          Settings
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Studio -->
+    <main class="studio">
+      <!-- Left: Sources Panel -->
+      <aside class="panel panel-sources">
+        <div class="panel-header">
+          <h2>Sources</h2>
+          <button id="btn-add-paste" class="btn btn-primary btn-xs" type="button">+ Paste</button>
+        </div>
+
+        <label id="dropzone" class="dropzone" for="file-input">
+          <input id="file-input" type="file" accept=".txt,.md,.markdown,.csv,.json,.pdf,.png,.jpg,.jpeg,.webp" multiple hidden />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" />
+          </svg>
+          <span>Drop <strong>.txt / .md / .pdf / image</strong> notes</span>
+        </label>
+
+        <div id="source-status" class="source-status hidden" role="status" aria-live="polite"></div>
+
+        <div class="sample-row">
+          <span class="muted tiny">Quick samples:</span>
+          <button class="chip" type="button" data-sample="neural">Neural Nets</button>
+          <button class="chip" type="button" data-sample="history">Roman Republic</button>
+        </div>
+
+        <div id="source-list" class="source-list"></div>
+
+        <div class="panel-footer panel-footer-split">
+          <div class="footer-group">
+            <button id="btn-backup" class="btn btn-ghost btn-xs" type="button" title="Download backup JSON">Backup</button>
+            <label class="btn btn-ghost btn-xs" for="restore-input" title="Restore backup JSON">
+              Restore
+              <input id="restore-input" type="file" accept=".json" hidden />
+            </label>
+          </div>
+          <button id="btn-clear-all" class="btn btn-ghost btn-xs danger-text" type="button">Reset</button>
+        </div>
+      </aside>
+
+      <!-- Center: Concept Graph -->
+      <section class="panel panel-graph">
+        <div class="panel-header">
+          <div>
+            <h2>Concept Graph</h2>
+            <p class="muted tiny">Drag nodes · Click a concept to inspect proof &amp; test yourself</p>
+          </div>
+          <div class="graph-legend">
+            <span><i class="legend-dot untested"></i>New</span>
+            <span><i class="legend-dot weak"></i>Blind spot</span>
+            <span><i class="legend-dot learning"></i>Shaky</span>
+            <span><i class="legend-dot strong"></i>Mastered</span>
+          </div>
+        </div>
+
+        <div class="graph-stage" id="graph-stage">
+          <svg id="graph-svg" class="graph-svg" role="img" aria-label="Interactive concept graph"></svg>
+          <div id="graph-empty" class="empty-state">
+            <p>Upload or load a sample note to map your concepts automatically.</p>
+          </div>
+          <button id="btn-relayout" class="btn btn-ghost btn-xs graph-fab" type="button" title="Re-center graph">
+            Re-layout
+          </button>
+        </div>
+
+        <!-- Node Inspector Drawer -->
+        <div id="node-inspector" class="node-inspector hidden">
+          <div class="inspector-head">
+            <div>
+              <span id="insp-status" class="status-tag">New</span>
+              <h3 id="insp-title">Concept</h3>
+            </div>
+            <div class="inspector-actions">
+              <button id="insp-quiz" class="btn btn-primary btn-xs" type="button">Quiz this</button>
+              <button id="insp-debate" class="btn btn-secondary btn-xs" type="button">Debate me</button>
+              <button id="insp-close" class="icon-btn" type="button" aria-label="Close inspector">&times;</button>
+            </div>
+          </div>
+          <p id="insp-meta" class="muted tiny"></p>
+          <div id="insp-snippets" class="snippet-list"></div>
+        </div>
+      </section>
+
+      <!-- Right: Active Study Modes -->
+      <section class="panel panel-study">
+        <div class="mode-tabs" role="tablist" aria-label="Study modes">
+          <button class="mode-tab active" role="tab" aria-selected="true" data-mode="quiz" type="button">
+            Quiz
+          </button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="exam" type="button">
+            Exam Paper
+          </button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="debate" type="button">
+            Teach Back
+          </button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="ask" type="button">
+            Ask
+          </button>
+        </div>
+
+        <!-- QUIZ MODE -->
+        <div id="mode-quiz" class="mode-pane active">
+          <div class="pane-toolbar">
+            <span class="muted tiny">Prioritizes your weakest concepts first.</span>
+            <div class="toolbar-right">
+              <label class="toggle tiny">
+                <input type="checkbox" id="quiz-focus-weak" checked />
+                Focus blind spots
+              </label>
+              <button id="btn-new-question" class="btn btn-primary btn-xs" type="button">Next Question</button>
+            </div>
+          </div>
+          <div id="quiz-area" class="study-scroll">
+            <div class="empty-state">
+              <p>Add notes to generate adaptive questions straight from your material.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXAM PAPER / PERSONALIZED QUESTIONNAIRE MODE -->
+        <div id="mode-exam" class="mode-pane">
+          <div class="exam-config">
+            <div class="exam-search-row">
+              <input id="exam-search" type="search" placeholder="Search 37 exams (SPPU, CA, MU, GATE, CAT, ICSE, UPSC, SSC, SAT…)" autocomplete="off" aria-label="Search exam patterns" />
+            </div>
+            <div class="exam-config-grid">
+              <label class="field-inline">
+                <span>Exam Pattern</span>
+                <select id="exam-blueprint"></select>
+              </label>
+              <label class="field-inline narrow">
+                <span>Questions</span>
+                <select id="exam-count">
+                  <option value="5">5</option>
+                  <option value="8" selected>8</option>
+                  <option value="12">12</option>
+                  <option value="15">15</option>
+                </select>
+              </label>
+              <label class="field-inline narrow">
+                <span>Difficulty</span>
+                <select id="exam-difficulty">
+                  <option value="balanced" selected>Exam-Std</option>
+                  <option value="foundation">Foundation</option>
+                  <option value="hard">Hard / Traps</option>
+                </select>
+              </label>
+            </div>
+            <div class="exam-config-actions">
+              <label class="toggle tiny">
+                <input type="checkbox" id="exam-prioritize-weak" checked />
+                Weight blind spots higher
+              </label>
+              <div class="toolbar-right">
+                <button id="btn-share-exam" class="btn btn-ghost btn-xs" type="button" disabled title="Copy shareable paper link">Share Link</button>
+                <button id="btn-export-exam" class="btn btn-ghost btn-xs" type="button" disabled>Export .md</button>
+                <button id="btn-print-exam" class="btn btn-ghost btn-xs" type="button" disabled>Print / PDF</button>
+                <button id="btn-generate-exam" class="btn btn-primary btn-xs" type="button">Generate Paper</button>
+              </div>
+            </div>
+            <div id="exam-info-strip" class="exam-info-strip"></div>
+          </div>
+          <div id="exam-meta-bar" class="exam-meta-bar hidden"></div>
+          <div id="exam-area" class="study-scroll">
+            <div class="empty-state">
+              <p>Pick an exam pattern (SPPU, UPSC, CBSE 10th/12th, JEE/NEET) and click <strong>Generate Paper</strong> to build a mock questionnaire.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEBATE / TEACH BACK MODE -->
+        <div id="mode-debate" class="mode-pane">
+          <div class="pane-toolbar">
+            <span class="muted tiny">Devil's advocate challenges you to defend an idea.</span>
+            <button id="btn-new-debate" class="btn btn-primary btn-xs" type="button">New Challenge</button>
+          </div>
+          <div id="debate-area" class="study-scroll">
+            <div class="empty-state">
+              <p>Load notes to start a teach-back challenge.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ASK NOTES MODE -->
+        <div id="mode-ask" class="mode-pane">
+          <div id="chat-log" class="study-scroll chat-log">
+            <div class="chat-msg assistant">
+              <div class="msg-meta">
+                <span class="confidence-tag grounded">Ready</span>
+                Grounded Q&amp;A
+              </div>
+              <p>Ask anything about your uploaded notes. Every answer shows exact line-level citations and flags when your notes don't cover a claim.</p>
+            </div>
+          </div>
+          <form id="ask-form" class="ask-form">
+            <input id="ask-input" type="text" placeholder="Ask a question about your notes..." autocomplete="off" />
+            <button class="btn btn-primary btn-sm" type="submit">Ask</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Paste Note Modal -->
+  <div id="modal-paste" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="paste-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="paste-modal-title">Paste Study Notes</h3>
+        <button class="icon-btn" data-close-modal="modal-paste" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Title</span>
+          <input id="paste-title" type="text" placeholder="e.g., Operating Systems — Scheduling" />
+        </label>
+        <label class="field">
+          <span>Notes content (Markdown or plain text)</span>
+          <textarea id="paste-content" rows="10" placeholder="Paste lecture notes, summaries, definitions, or bullet points..."></textarea>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-sm" data-close-modal="modal-paste" type="button">Cancel</button>
+        <button id="btn-save-paste" class="btn btn-primary btn-sm" type="button">Add to workspace</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Optional Gemini API key) -->
+  <div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settings-modal-title">Engine Settings</h3>
+        <button class="icon-btn" data-close-modal="modal-settings" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted small">
+          When hosted on Netlify with <code>GEMINI_API_KEY</code> set, NoteGraph uses the secure <code>/api/ai</code> proxy automatically (20 req/min/IP rate limit, zero key exposure).
+          Locally, it runs offline or with your own browser-only Gemini key below.
+        </p>
+        <label class="field">
+          <span>Optional Personal Gemini API Key (local fallback only)</span>
+          <input id="gemini-key-input" type="password" placeholder="AIza..." autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Model</span>
+          <input id="gemini-model-input" type="text" value="gemini-2.5-flash" />
+        </label>
+        <p id="settings-feedback" class="tiny muted"></p>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-clear-cache" class="btn btn-ghost btn-sm" type="button">Clear AI Cache</button>
+        <button id="btn-clear-key" class="btn btn-ghost btn-sm danger-text" type="button">Use Local Only</button>
+        <button id="btn-save-settings" class="btn btn-primary btn-sm" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center;color:#e6ecf5;background:#111622;">
+      NoteGraph requires JavaScript to build interactive concept graphs, adaptive quizzes, and exam papers from your notes.
+    </div>
+  </noscript>
+
+  <script src="exams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

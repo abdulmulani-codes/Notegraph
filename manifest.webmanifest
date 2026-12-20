@@ -1,0 +1,44 @@
+{
+  "name": "NoteGraph — Active Mastery Study Studio",
+  "short_name": "NoteGraph",
+  "description": "Turn study notes into a live concept graph, adaptive blind-spot quizzes, Devil's Advocate teach-back challenges, grounded Q&A, and 37 exam-pattern mock papers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#f6f3ec",
+  "orientation": "any",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%232563eb'/%3E%3Ccircle cx='52' cy='96' r='20' fill='%23fff'/%3E%3Ccircle cx='140' cy='52' r='20' fill='%23fff'/%3E%3Ccircle cx='140' cy='140' r='20' fill='%23fff'/%3E%3Cline x1='52' y1='96' x2='140' y2='52' stroke='%23fff' stroke-width='11'/%3E%3Cline x1='52' y1='96' x2='140' y2='140' stroke='%23fff' stroke-width='11'/%3E%3Cline x1='140' y1='52' x2='140' y2='140' stroke='%23fff' stroke-width='11'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Generate Exam Paper",
+      "short_name": "Exam Paper",
+      "url": "/#mode=exam"
+    },
+    {
+      "name": "Adaptive Quiz",
+      "short_name": "Quiz",
+      "url": "/#mode=quiz"
+    }
+  ]
+}
