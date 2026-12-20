@@ -109,8 +109,9 @@ function extractResponseText(data) {
 }
 
 export default async (req, context) => {
-  const apiKey = Netlify.env.get('GEMINI_API_KEY');
-  const envModelRaw = Netlify.env.get('GEMINI_MODEL') || 'gemini-2.5-flash';
+  const rawKey = Netlify.env.get('GEMINI_API_KEY') || '';
+  const apiKey = rawKey.trim().replace(/^['"]+|['"]+$/g, '');
+  const envModelRaw = (Netlify.env.get('GEMINI_MODEL') || 'gemini-2.5-flash').trim();
   const defaultModel = ALLOWED_MODELS.has(envModelRaw) ? envModelRaw : 'gemini-2.5-flash';
 
   // Free health check for client auto-detection ($0 Gemini cost)
